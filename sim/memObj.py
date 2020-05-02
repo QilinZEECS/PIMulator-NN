@@ -8,10 +8,8 @@ class MemObj(SimObj):
         self.size = 0
         self.used = 0
 
-    def read(self, params):
-        raise NotImplementedError
-
-    def write(self, params):
+    def process(self,event):
+        
         raise NotImplementedError
 
 
