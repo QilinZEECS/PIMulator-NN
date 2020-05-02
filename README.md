@@ -34,15 +34,15 @@ TopObj
 
 --simulate:
   
-  change "event.process()" to "event.target.process(event)"
+    change "event.process()" to "event.target.process(event)"
     
 SRAM & MAC & PE & DSA
 
 --process(event)
 
-  1. decide action by event.params["action"]
-  2. execute the action
-  3. generate a finish event to caller
+    1. decide action by event.params["action"]
+    2. execute the action
+    3. generate a finish event to caller
 
 
 
