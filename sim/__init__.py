@@ -1,5 +1,4 @@
 
-
 from .simObj import SimObj as SimObj
 from .memObj import MemObj as MemObj
 from .topObj import TopObj as TopObj
@@ -9,4 +8,4 @@ from .sram import SRAM
 from .mac import MAC
 
 
-#__all__ = ["SimObj","TopObj","MemObj","Event","EventQueue","SRAM","MAC"]
+__all__ = ["SimObj","TopObj","MemObj","Event","EventQueue","SRAM","MAC"]
