@@ -1,9 +1,20 @@
+
 from sim.simObj import SimObj
+
 class MAC(SimObj):
+
     def __init__(self, name):
         super(MAC, self).__init__(name)
-        self.regs = []
+        
+    def buildHW(self):
+        
+        self.reg = []
 
-    def compute(self, params):
-        caller = params["caller"]
-        self.addEvent(caller, {"state":"finishCompute@"+self.name}, 7)
+    def process(self, event):
+       
+        action = event.params['action']
+        
+        if(action == "startcompute"):
+            self.setCaller(event.params["caller"])
+            self.addEvent(self.caller,{"action":"finishcompute"},8) 
+
