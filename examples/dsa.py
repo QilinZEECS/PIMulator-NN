@@ -1,6 +1,5 @@
-
 from sim import TopObj
-from pe import PE
+from examples.pe import PE
 from sim import EventQueue
 
 class DSA(TopObj):
