@@ -1,5 +1,9 @@
-from examples.simpleAcc import SimpleAcc
+from examples.dsa import DSA
 
-Acc = SimpleAcc("SimpleAcc")
+Acc = DSA("DSA")
+
 Acc.build()
+
+Acc.printHW()
+
 Acc.simulate()
