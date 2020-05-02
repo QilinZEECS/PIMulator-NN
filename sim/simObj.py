@@ -1,39 +1,59 @@
-from sim.event import Event
+
+from .event import Event
 
 class SimObj(object):
-    def __init__(self, name = ""):
-        self.name = name
-        self.type = None
-        self.subModules = {}
-        self.globalModules = None
-        self.eventQueue = None
+    
+    def __init__(self,name = ""):
+        
+        super(SimObj,self).__init__()
 
-    def addEvent(self, callBackFunc, callBackParams, latency):
-        assert self.eventQueue is not None
-        curTick = self.eventQueue.curTick
-        event = Event(callBackFunc, callBackParams, curTick + latency)
-        self.eventQueue.addEvent(event)
+        self.name = name
+        self.subModules = {}    
+        self.eventQ = None    
+        self.globalModules = None
+        #record the event which is processing is called by which module
+        self.caller = None
+        
+    def addEvent(self,target,params,latency):
+        assert self.eventQ is not None
+        params["caller"] = self
+        curTick = self.eventQ.curTick
+        event = Event(target, params, curTick + latency)
+        self.eventQ.addEvent(event)
 
     def addModule(self, module):
+        
         # add the subModule
         self.subModules[module.name] = module
-        assert(self.globalModules is not None)
+        module.name =  self.name + "/"+ module.name
+        assert self.globalModules is not None
         # pass the global module pointer to the submodule
-        module.setGlobalModules(self.globalModules)
-        module.eventQueue = self.eventQueue
+        module.globalModules = self.globalModules
+        module.eventQ = self.eventQ
         # add to the global module
         self.globalModules[module.name] = module
+
+    def process(self,event):
+        
+        raise NotImplementedError
+
+    def buildHW(self):
+        
+        raise NotImplementedError
     
-    def setGlobalModules(self, globalModules):
-        self.globalModules = globalModules
-
-
-    def getType(self):
-        return self.type
+    def setCaller(self,caller):
+        
+        self.caller = caller
     
     def build(self):
-        # optional: build the module
-        return
+        
+        self.buildHW()
+        
+        if len(self.subModules) != 0:
+            for module in self.subModules.values():
+                module.build()
+                
+        
     
     def startup(self):  
         """
@@ -42,3 +62,8 @@ class SimObj(object):
         * schedule initial event(s) for objects that need them.
         """
         return
+                                   
+        
+       
+
+     
