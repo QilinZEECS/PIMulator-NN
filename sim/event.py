@@ -1,16 +1,16 @@
+
 class Event:
-    def __init__(self, callBackFunc, callBackParams, when, name = ""):
+    def __init__(self,target, params, when, name = ""):
         """
         Args:
+            target: record the module which this event should be processed by 
             when: when will this event be processed
-            callBackFunc: when processing the event, call this callBackFunc
-            callBackParams: dict, a dict of parameters, which are needed by the callBackFunc.
-                            example: {"src":"SRAM-0-0","dst":"MAC-0-0","caller":"CTRL-0-0"}
+            params: record some params
             name: the name of the event
         """
         self.when = when # when will this event be processed
-        self.callBackFunc = callBackFunc # the function that processes this event
-        self.callBackParams = callBackParams
+        self.target = target # the module that processes this event
+        self.params = params # {"action":"xx","otherparams":xxx}
         self.name = name
 
     def setWhen(self, when):
@@ -18,13 +18,7 @@ class Event:
         Set the processing time and eventQueue of this event
         """
         self.when = when
-
-    def process(self):
-        """
-        Call the call_back function to process this event
-        """
-        if(self.callBackFunc is not None):
-            self.callBackFunc(self.callBackParams)
+        
 
 class EventQueue:
     """
@@ -106,3 +100,14 @@ class EventQueue:
     
     def empty(self):
         return len(self.queue) == 0
+
+
+    
+    
+    
+    
+    
+    
+    
+    
+            
