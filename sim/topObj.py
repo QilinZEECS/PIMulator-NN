@@ -20,7 +20,7 @@ class TopObj(SimObj):
             lenth = len(module.name.split("/"))
             strs = ""
             for i in range(lenth-1):
-                strs += ""
+                strs += "-"
             strs += module.name
             print(strs)
             
@@ -44,8 +44,8 @@ class TopObj(SimObj):
             self.eventQ.setCurTick(tick)
             curEvents = self.eventQ.getEvents(tick)
             for event in curEvents:
-                event.target.process(event)
-                print(event.when,"ns,",event.params["caller"].name,event.params["action"])
+                #print(event.when,"ns,",event.caller,event.params["action"])
+                event.process()
             self.eventQ.removeEvents(tick)
         
         print("Finish simulation!")
