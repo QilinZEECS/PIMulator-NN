@@ -14,11 +14,10 @@ class SimObj(object):
         #record the event which is processing is called by which module
         self.caller = None
         
-    def addEvent(self,target,params,latency):
+    def addEvent(self,callfunc,caller,params,latency):
         assert self.eventQ is not None
-        params["caller"] = self
         curTick = self.eventQ.curTick
-        event = Event(target, params, curTick + latency)
+        event = Event(callfunc, caller, params, curTick + latency)
         self.eventQ.addEvent(event)
 
     def addModule(self, module):
@@ -33,17 +32,10 @@ class SimObj(object):
         # add to the global module
         self.globalModules[module.name] = module
 
-    def process(self,event):
-        
-        raise NotImplementedError
-
     def buildHW(self):
         
         raise NotImplementedError
     
-    def setCaller(self,caller):
-        
-        self.caller = caller
     
     def build(self):
         
