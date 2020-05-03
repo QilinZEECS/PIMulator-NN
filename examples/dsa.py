@@ -12,25 +12,27 @@ class DSA(TopObj):
     def __init__(self, name = ""):
         super(DSA,self).__init__(name)
 
-    def buildHW(self):
-        
+    def buildHW(self):        
         self.addModule(PE("PE-0"))
         self.addModule(PE("PE-1"))
 
-
     def startup(self):
+        self.addEvent(self.run,"Simulator",{"action":"start"},0)
 
-        self.addEvent(self.subModules["PE-0"],{"action":"startconv"},0)
+    def run(self,event):      
 
-    def process(self,event):
+        print(event.when,"ns,",event.caller,event.params["action"])
         
-        action = event.params['action']
-        caller = event.params["caller"]
-        if(action == "finishconv"):
-           
-            if caller == self.subModules["PE-0"]:    
-                
-                self.addEvent(self.subModules["PE-1"],{"action":"startconv"},0)
-
+        action = event.params["action"]
+        caller = event.caller
+        if(action == "start"):
+            self.addEvent(self.subModules["PE-0"].load,self.run,{"action":"start"},0)
             
+        if(action == "finish"):
+            if caller == self.subModules["PE-0"].load:
+                self.addEvent(self.subModules["PE-0"].conv,self.run,{"action":"start"},0)
+            if caller == self.subModules["PE-0"].conv:    
+                self.addEvent(self.subModules["PE-1"].load,self.run,{"action":"start"},0)                                
+            if caller == self.subModules["PE-1"].load:    
+                self.addEvent(self.subModules["PE-1"].conv,self.run,{"action":"start"},0)          
             
