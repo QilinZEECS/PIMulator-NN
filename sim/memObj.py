@@ -8,9 +8,6 @@ class MemObj(SimObj):
         self.size = 0
         self.used = 0
 
-    def process(self,event):
-        
-        raise NotImplementedError
 
 
 if __name__ == "__main__":
