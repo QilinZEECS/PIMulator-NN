@@ -10,11 +10,14 @@ class MAC(SimObj):
         
         self.reg = []
 
-    def process(self, event):
+    def compute(self, event):
        
         action = event.params['action']
         
-        if(action == "startcompute"):
-            self.setCaller(event.params["caller"])
-            self.addEvent(self.caller,{"action":"finishcompute"},8) 
+        if(action == "start"):
+            
+            
+            self.caller_compute = event.caller
+            
+            self.addEvent(self.caller_compute,self.compute,{"action":"finish"},8) 
 
