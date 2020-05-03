@@ -1,15 +1,16 @@
 
 class Event:
-    def __init__(self,target, params, when, name = ""):
+    def __init__(self,callfunc, caller,params, when, name = ""):
         """
         Args:
-            target: record the module which this event should be processed by 
+            target: record the module by which this event should be processed 
             when: when will this event be processed
             params: record some params
             name: the name of the event
         """
         self.when = when # when will this event be processed
-        self.target = target # the module that processes this event
+        self.callfunc = callfunc # the module that processes this event
+        self.caller = caller
         self.params = params # {"action":"xx","otherparams":xxx}
         self.name = name
 
@@ -19,6 +20,9 @@ class Event:
         """
         self.when = when
         
+    def process(self):
+        
+        self.callfunc(self)
 
 class EventQueue:
     """
