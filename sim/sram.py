@@ -13,21 +13,29 @@ class SRAM(MemObj):
         
         self.data = []
 
-    def process(self,event):
+    def read(self,event):
 
         action = event.params['action']
         
-        if(action == "startread"):
+        if(action == "start"):
             
-            self.setCaller(event.params["caller"])
+            self.caller_read = event.caller
             #start the conv dataflow, we first read some data to MAC.
-            self.addEvent(self.caller,{"action":"finishread"},4)
             
-        if(action == "startwrite"):
+            self.addEvent(self.caller_read,self.read,{"action":"finish"},4)
             
-            self.setCaller(event.params["caller"])
-            #start the conv dataflow, we first read some data to MAC.
-            self.addEvent(self.caller,{"action":"finishwrite"},4)
-                        
 
+    def write(self,event):
+
+        action = event.params['action']
+        
+        if(action == "start"):
+            
+            self.caller_write = event.caller
+            #start the conv dataflow, we first read some data to MAC.
+            
+            #print("xxxxxxxxxxxxxxxxxxx")
+            
+            self.addEvent(self.caller_write,self.write,{"action":"finish"},8)
+            
 
