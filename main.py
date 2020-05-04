@@ -1,6 +1,7 @@
+from examples.top import Top
 from examples.dsa import DSA
 
-Acc = DSA("DSA")
+Acc = DSA("dsa")
 
 Acc.build()
 
