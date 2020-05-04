@@ -19,11 +19,24 @@ class SRAM(MemObj):
         
         if(action == "start"):
             
+            print(event.when,"ns,",self.name,"start to read Data.")
+            
             self.caller_read = event.caller
             #start the conv dataflow, we first read some data to MAC.
             
             self.addEvent(self.caller_read,self.read,{"action":"finish"},4)
             
+        if(action == "reset"):
+            
+            print(event.when,"ns,",self.name,"finish to read Data.")
+            
+            self.caller_read = None
+                        
+        if(action == "stop"):
+            
+            print(event.when,"ns,",self.name,"stops to read Data.")
+            
+            self.caller_read = None
 
     def write(self,event):
 
@@ -31,11 +44,21 @@ class SRAM(MemObj):
         
         if(action == "start"):
             
+            print(event.when,"ns,",self.name,"start to write Data.")
+            
             self.caller_write = event.caller
             #start the conv dataflow, we first read some data to MAC.
             
-            #print("xxxxxxxxxxxxxxxxxxx")
-            
             self.addEvent(self.caller_write,self.write,{"action":"finish"},8)
             
-
+        if(action == "reset"):
+            
+            print(event.when,"ns,",self.name,"finish to write Data.")
+            
+            self.caller_write = None
+            
+        if(action == "stop"):
+            
+            print(event.when,"ns,",self.name,"stops to write Data.")
+            
+            self.caller_write = None
