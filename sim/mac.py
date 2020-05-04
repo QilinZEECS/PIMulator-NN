@@ -16,8 +16,20 @@ class MAC(SimObj):
         
         if(action == "start"):
             
-            
             self.caller_compute = event.caller
             
             self.addEvent(self.caller_compute,self.compute,{"action":"finish"},8) 
+            
+        if(action == "reset"):
+            
+            print(event.when,"ns,",self.name,"finish to compute.")
+            
+            self.caller_compute = None
+            
+        if(action == "stop"):
+            
+            print(event.when,"ns,",self.name,"stops to compute.")
+            
+            self.caller_compute = None            
 
+     
