@@ -1,39 +1,35 @@
-
 from sim.simObj import SimObj
-
+import numpy as np
+from sim.process import process
+from sim.port import Port
 class XB(SimObj):
     
-    def __init__(self,name,size_byte = 1024):
+    def __init__(self,name, row_size = 256, col_size = 256):
         
         super(XB,self).__init__(name)
-        
-        self.size_byte = size_byte
-        
-    def buildHW(self):
-        
-        self.data = []
+                
+        self.row_size = row_size
+        self.col_size = col_size
 
-    def compute(self, event):
-       
-        action = event.params['action']
+    def buildHW(self):
+                
+        self.inputReg = np.zeros([self.row_size])
+        self.outputReg = np.zeros([self.col_size])
         
+        self.mem = np.zeros([self.row_size,self.col_size])
+        
+        
+    @process
+    def compute(self,event):
+                       
+        action = event.params['action']
+                
         if(action == "start"):
+
+            #self.printEvent(event)
             
-            print(event.when,"ns,",self.name,"start to compute vmm.")
+            self.total_energy += 1e-11
             
-            self.caller_compute = event.caller
-            
-            self.addEvent(self.caller_compute,self.compute,{"action":"finish"},1000) 
+            self.addFinishEvent(self.compute,latency = 1000)
          
-        if(action == "reset"):
-            
-            print(event.when,"ns,",self.name,"finish to compute vmm.")
-            
-            self.caller_compute = None
-            
-        if(action == "stop"):
-            
-            print(event.when,"ns,",self.name,"stops to compute vmm.")
-            
-            self.caller_compute = None
 

@@ -1,7 +1,6 @@
-
-
 from .simObj import SimObj
 from .event import EventQueue
+from .process import process
 
 class TopObj(SimObj):
     
@@ -12,30 +11,33 @@ class TopObj(SimObj):
         # global_modules is a global dictionary accessiable to all modules  
         self.globalModules = {self.name:self}
         
-    def printHW(self):
+    def reportHW(self):
         
         print("----HardWare Configuation----")
         
-        for module in self.globalModules.values():
-            lenth = len(module.name.split("/"))
-            strs = ""
-            for i in range(lenth-1):
-                strs += "-"
-            strs += module.name
-            print(strs)
+        self.printHW()
             
         print("-----------------------------")
-            
+    
+    def reportEnergy(self):
 
-    def startup(self):
+        print("----Energy Results----")
         
-        raise NotImplementedError
+        for module in self.subModules.values():
+                        
+            self.total_energy += module.calculateEnergy()
             
+        self.printEnergy()
+
+        print("-----------------------------")
+                                  
 
     def simulate(self):
         print("Start simulation ....")
         
-        self.startup()
+        self.initializeSW()
+        
+        self.addEvent(self.run,self.run,{"action":"start","args":"System Start."},0)
 
         while(True):
             tick = self.eventQ.getNextTick()
@@ -45,8 +47,25 @@ class TopObj(SimObj):
             curEvents = self.eventQ.getEvents(tick)
             for event in curEvents:
                 #print(event.when,"ns,",event.caller,event.params["action"])
+                #if event.caller is not None:
                 event.process()
             self.eventQ.removeEvents(tick)
         
         print("Finish simulation!")
 
+
+    @process
+    def run(self,event):
+        
+        action = event.params["action"]
+        caller = event.caller
+        if(action == "start"):
+            inst = self.instructionQ[0]
+            
+            self.addStartEvent(self.subModules["Tile-0"].conv,self.run,{"conv_size":4,"rd":self.subModules["Tile-1"]})
+            
+        if(action == "finish"):
+            if caller == self.subModules["Tile-0"].conv:
+                self.addStartEvent(self.subModules["Tile-1"].conv,self.run,{"conv_size":4,"rd":self.subModules["Tile-1"]})                       
+            if caller == self.subModules["Tile-1"].conv: 
+                self.printEvent(event)    

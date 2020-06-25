@@ -1,64 +1,58 @@
 
 from sim.memObj import MemObj
 
+from sim.process import process
+
+from sim.port import Port
+
+import numpy as np
+
+from copy import copy
+
 class SRAM(MemObj):
     
-    def __init__(self,name,size_byte = 1024):
+    def __init__(self,name,size = 1024):
         
         super(SRAM,self).__init__(name)
-        
-        self.size_byte = size_byte
+                 
+        self.size = size
         
     def buildHW(self):
         
-        self.data = []
-
+        self.data = np.ones([self.size])
+        
+    @process
     def read(self,event):
 
+        #self.printEvent(event)
+ 
         action = event.params['action']
         
         if(action == "start"):
             
-            print(event.when,"ns,",self.name,"start to read Data.")
+            #self.printEvent(event)
             
-            self.caller_read = event.caller
-            #start the conv dataflow, we first read some data to MAC.
+            #event.params['rd'] = copy(self.data)
             
-            self.addEvent(self.caller_read,self.read,{"action":"finish"},4)
+            #print("Successful read Data from",self.name)
             
-        if(action == "reset"):
+            self.total_energy += 1e-11
             
-            print(event.when,"ns,",self.name,"finish to read Data.")
+            self.addFinishEvent(self.read,4)
             
-            self.caller_read = None
-                        
-        if(action == "stop"):
-            
-            print(event.when,"ns,",self.name,"stops to read Data.")
-            
-            self.caller_read = None
-
+    @process
     def write(self,event):
 
         action = event.params['action']
         
+        #self.printEvent(event)
+        
         if(action == "start"):
             
-            print(event.when,"ns,",self.name,"start to write Data.")
+            #self.data = copy(event.params['rd'])
+
+            self.total_energy += 1e-11
             
-            self.caller_write = event.caller
-            #start the conv dataflow, we first read some data to MAC.
+            self.addFinishEvent(self.write,4)
             
-            self.addEvent(self.caller_write,self.write,{"action":"finish"},8)
-            
-        if(action == "reset"):
-            
-            print(event.when,"ns,",self.name,"finish to write Data.")
-            
-            self.caller_write = None
-            
-        if(action == "stop"):
-            
-            print(event.when,"ns,",self.name,"stops to write Data.")
-            
-            self.caller_write = None
+

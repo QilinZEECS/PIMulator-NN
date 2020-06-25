@@ -1,10 +1,12 @@
-from examples.top import Top
-from examples.dsa import DSA
-
-Acc = DSA("dsa")
+#from examples.ISAAC.top import Top
+#from examples.mydesign_0.top import Top
+from examples.AtomLayer.top import Top
+Acc = Top("Top")
 
 Acc.build()
 
-Acc.printHW()
-
 Acc.simulate()
+
+Acc.reportHW()
+
+Acc.reportEnergy()

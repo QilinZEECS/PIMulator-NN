@@ -22,6 +22,8 @@ class Event:
         
     def process(self):
         
+        #print(self.when,"xxxxxxxxx")
+        
         self.callfunc(self)
 
 class EventQueue:
@@ -75,7 +77,7 @@ class EventQueue:
             if(event in self.queue[when]):
                 self.queue[when].remove(event)
     
-    def reschedule(self, even, newWhen):
+    def reschedule(self, event, newWhen):
         """
         * Reschedule the event to a new time to process
         """
