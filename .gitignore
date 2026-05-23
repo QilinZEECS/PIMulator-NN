@@ -1,2 +1,7 @@
 *.pyc
 *.vscode
+__pycache__/
+*.o
+*.so
+*.a
+*.dylib
