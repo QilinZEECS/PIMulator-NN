@@ -150,16 +150,44 @@ To run a different example, change the import in `main.py`:
 
 ```python
 # CNN examples
-from sim.arch.cnn.example_0.top import Top   # basic CNN tile
-from sim.arch.cnn.example_1.top import Top   # pipelined CNN
+from sim.arch.cnn.example_0.top import Top   # basic single-tile CNN
+from sim.arch.cnn.example_1.top import Top   # pipelined CNN with streaming
 from sim.arch.cnn.example_2.top import Top   # full VGG mapping (default)
+from sim.arch.cnn.example_3.top import Top   # spatial-parallel CNN (intra-layer)
 
 # MLP examples
-from sim.arch.mlp.example_0.top import Top   # basic MLP
+from sim.arch.mlp.example_0.top import Top   # single SubArray baseline
+from sim.arch.mlp.example_1.top import Top   # 4 SubArrays in parallel
+from sim.arch.mlp.example_2.top import Top   # two layers + ReLU (via SRAM)
+from sim.arch.mlp.example_3.top import Top   # two layers + ReLU (via MEM)
+from sim.arch.mlp.example_4.top import Top   # direct routing with hierarchical buses
+from sim.arch.mlp.example_5.top import Top   # configurable mapping
+from sim.arch.mlp.example_6.top import Top   # residual (skip) connection
 
 # Near-memory processing
 from sim.arch.nmp.top import Top             # embedding lookup with DDR
+
+# Transformer
+from sim.arch.transformer.example_0.top import Top  # single-head self-attention
 ```
+
+### Architecture Examples Summary
+
+| Path | Architecture | Key pattern |
+|---|---|---|
+| `cnn/example_0` | Basic CNN tile | Sequential load → compute → save |
+| `cnn/example_1` | Streaming CNN | 2D subarray grid + streamData pipeline |
+| `cnn/example_2` | VGG-style (16 layers) | Inter-layer pipelining |
+| `cnn/example_3` | Spatial-parallel CNN | 4 tiles on same layer, intra-layer parallelism |
+| `mlp/example_0` | Single-layer MLP | Baseline |
+| `mlp/example_1` | Parallel MLP | 4 SubArrays in parallel, counter sync |
+| `mlp/example_2` | Two-layer + ReLU | Sequential via shared SRAM |
+| `mlp/example_3` | Two-layer + ReLU | ReLU result staged through MEM |
+| `mlp/example_4` | Two-layer + ReLU | Hierarchical buses, direct routing |
+| `mlp/example_5` | Configurable MLP | Dict-driven address mapping |
+| `mlp/example_6` | Residual MLP | Skip connection via VPU accumulation |
+| `nmp/` | Embedding lookup | Sparse index dispatch across 4 DDR channels |
+| `transformer/example_0` | Self-attention | Q/K/V → attention → softmax → context → output |
 
 ## Configuration
 
