@@ -154,6 +154,7 @@ from sim.arch.cnn.example_0.top import Top   # basic single-tile CNN
 from sim.arch.cnn.example_1.top import Top   # pipelined CNN with streaming
 from sim.arch.cnn.example_2.top import Top   # full VGG mapping (default)
 from sim.arch.cnn.example_3.top import Top   # spatial-parallel CNN (intra-layer)
+from sim.arch.cnn.example_4.top import Top   # double-buffered CNN (ping-pong prefetch)
 
 # MLP examples
 from sim.arch.mlp.example_0.top import Top   # single SubArray baseline
@@ -163,12 +164,19 @@ from sim.arch.mlp.example_3.top import Top   # two layers + ReLU (via MEM)
 from sim.arch.mlp.example_4.top import Top   # direct routing with hierarchical buses
 from sim.arch.mlp.example_5.top import Top   # configurable mapping
 from sim.arch.mlp.example_6.top import Top   # residual (skip) connection
+from sim.arch.mlp.pipeline.top import Top    # 2-stage pipelined MLP (N_BATCHES=4)
 
 # Near-memory processing
 from sim.arch.nmp.top import Top             # embedding lookup with DDR
 
 # Transformer
 from sim.arch.transformer.example_0.top import Top  # single-head self-attention
+
+# Systolic array
+from sim.arch.systolic.example_0.top import Top  # 1D linear systolic chain (4 stages)
+
+# Tiled GEMM
+from sim.arch.gemm.tiled.top import Top      # output-stationary row-tiled GEMM (4 tiles)
 ```
 
 ### Architecture Examples Summary
@@ -179,6 +187,7 @@ from sim.arch.transformer.example_0.top import Top  # single-head self-attention
 | `cnn/example_1` | Streaming CNN | 2D subarray grid + streamData pipeline |
 | `cnn/example_2` | VGG-style (16 layers) | Inter-layer pipelining |
 | `cnn/example_3` | Spatial-parallel CNN | 4 tiles on same layer, intra-layer parallelism |
+| `cnn/example_4` | Double-buffered CNN | Ping-pong IBUF_A/IBUF_B hides DMA latency behind compute |
 | `mlp/example_0` | Single-layer MLP | Baseline |
 | `mlp/example_1` | Parallel MLP | 4 SubArrays in parallel, counter sync |
 | `mlp/example_2` | Two-layer + ReLU | Sequential via shared SRAM |
@@ -186,8 +195,11 @@ from sim.arch.transformer.example_0.top import Top  # single-head self-attention
 | `mlp/example_4` | Two-layer + ReLU | Hierarchical buses, direct routing |
 | `mlp/example_5` | Configurable MLP | Dict-driven address mapping |
 | `mlp/example_6` | Residual MLP | Skip connection via VPU accumulation |
+| `mlp/pipeline` | Pipelined MLP | 2-stage pipeline: SA0 and SA1 overlap across N batches |
 | `nmp/` | Embedding lookup | Sparse index dispatch across 4 DDR channels |
 | `transformer/example_0` | Self-attention | Q/K/V → attention → softmax → context → output |
+| `systolic/example_0` | 1D systolic chain | 4 SubArrays in series computing W3@W2@W1@W0@x |
+| `gemm/tiled` | Tiled GEMM | 4 row-tile SubArrays run in parallel, results concatenated |
 
 ## Configuration
 
